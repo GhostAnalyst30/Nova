@@ -32,7 +32,7 @@ export function HeroSection() {
             className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.1]"
           >
             <span className="bg-gradient-to-r from-violet-400 via-fuchsia-400 to-cyan-400 bg-clip-text text-transparent neon-text">
-              Descubrí, conectate, postulate
+              Descubre, conectate, postulate
             </span>{" "}
             — todo en un solo lugar
           </motion.h1>
@@ -43,7 +43,7 @@ export function HeroSection() {
             transition={{ duration: 0.6, delay: 0.2 }}
             className="mt-6 text-lg text-zinc-400 max-w-xl leading-relaxed"
           >
-            Explorá el mapa de Cartagena, encontrá becas y empleos cerca de tu barrio,
+            Explorá el mapa de Cartagena, encuentra becas y empleos cerca de tu barrio,
             chateá con un mentor IA que te responde al instante y armá tu CV o presentación
             para postularte — todo gratis y sin registro.
           </motion.p>
