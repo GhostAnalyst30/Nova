@@ -1,4 +1,4 @@
--- YouthOS — Esquema inicial PostgreSQL / Supabase
+-- inNOVA — Esquema inicial PostgreSQL / Supabase
 -- Habilitar extensiones
 CREATE EXTENSION IF NOT EXISTS "uuid-ossp";
 CREATE EXTENSION IF NOT EXISTS vector;

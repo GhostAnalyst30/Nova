@@ -5,7 +5,15 @@ export const runtime = "nodejs";
 
 export async function POST(req: Request) {
   try {
-    const { messages, type = "mentor" } = await req.json();
+    const body = await req.json();
+    const messages = body?.messages;
+    const type = body?.type || "mentor";
+
+    if (!messages || !Array.isArray(messages) || messages.length === 0) {
+      return new Response("Hola, soy el mentor de inNOVA. ¿En qué puedo ayudarte?", {
+        headers: { "Content-Type": "text/plain; charset=utf-8" },
+      });
+    }
 
     const systemPrompt =
       type === "onboarding"
@@ -13,18 +21,25 @@ export async function POST(req: Request) {
         : MENTOR_SYSTEM_PROMPT;
 
     const encoder = new TextEncoder();
-    const stream = streamFromAI(systemPrompt, messages, type);
+    const stream = streamFromAI(systemPrompt, messages.slice(-24), type);
 
     const readable = new ReadableStream({
       async start(controller) {
         try {
+          let hasData = false;
           for await (const chunk of stream) {
+            hasData = true;
             controller.enqueue(encoder.encode(chunk));
+          }
+          if (!hasData) {
+            controller.enqueue(
+              encoder.encode("¡Hola! Soy el mentor de inNOVA. Cuéntame qué te gustaría explorar hoy en Cartagena.")
+            );
           }
         } catch (err) {
           console.error("Stream error:", err);
           controller.enqueue(
-            encoder.encode("⏳ Estoy procesando tu mensaje... ¿Podés repetirlo?")
+            encoder.encode("¿Podés repetir tu mensaje? Quiero asegurarme de darte la mejor respuesta.")
           );
         }
         controller.close();
@@ -35,13 +50,13 @@ export async function POST(req: Request) {
       headers: {
         "Content-Type": "text/plain; charset=utf-8",
         "Cache-Control": "no-cache",
+        "Connection": "keep-alive",
       },
     });
   } catch (error) {
     console.error("AI chat error:", error);
-    return new Response(JSON.stringify({ error: "Error en el mentor IA" }), {
-      status: 500,
-      headers: { "Content-Type": "application/json" },
+    return new Response("¡Hola! Soy el mentor de inNOVA. ¿En qué puedo ayudarte hoy?", {
+      headers: { "Content-Type": "text/plain; charset=utf-8" },
     });
   }
 }

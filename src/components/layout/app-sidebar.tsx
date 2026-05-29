@@ -47,7 +47,7 @@ export function AppSidebar() {
           <Sparkles className="h-5 w-5 text-white" />
         </div>
         <span className="font-semibold text-white">
-          Youth<span className="text-violet-400">OS</span>
+          in<span className="text-violet-400">NOVA</span>
         </span>
       </div>
 

@@ -79,7 +79,7 @@ export function EcosystemSection() {
             <span className="text-violet-400">infinitas conexiones</span>
           </h2>
           <p className="mt-4 text-zinc-400 max-w-2xl mx-auto">
-            YouthOS integra oportunidades, liderazgo, empleo y crecimiento en una sola
+            inNOVA integra oportunidades, liderazgo, empleo y crecimiento en una sola
             plataforma impulsada por inteligencia artificial.
           </p>
         </motion.div>

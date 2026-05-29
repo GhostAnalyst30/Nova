@@ -13,7 +13,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "YouthOS — Ecosistema IA para juventudes",
+  title: "inNOVA — Ecosistema IA para juventudes",
   description:
     "Plataforma inteligente de oportunidades, liderazgo juvenil, empleabilidad y crecimiento profesional. Cartagena, Colombia.",
   keywords: [
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     "participación ciudadana",
   ],
   openGraph: {
-    title: "YouthOS — Tu ecosistema de crecimiento juvenil",
+    title: "inNOVA — Tu ecosistema de crecimiento juvenil",
     description: "Descubre oportunidades, conecta y crece con mentoría IA.",
     type: "website",
   },

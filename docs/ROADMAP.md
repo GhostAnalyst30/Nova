@@ -1,4 +1,4 @@
-# Roadmap de desarrollo YouthOS
+# Roadmap de desarrollo inNOVA
 
 ## Fase 0 — Hackathon MVP ✅
 

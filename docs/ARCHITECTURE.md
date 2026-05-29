@@ -1,8 +1,8 @@
-# Arquitectura YouthOS
+# Arquitectura inNOVA
 
 ## Visión
 
-YouthOS funciona como **sistema operativo de crecimiento juvenil**: ecosistema IA + mentor digital + centro de oportunidades + grafos de talento.
+inNOVA funciona como **sistema operativo de crecimiento juvenil**: ecosistema IA + mentor digital + centro de oportunidades + grafos de talento.
 
 ```
 ┌─────────────────────────────────────────────────────────────┐

@@ -144,8 +144,8 @@ async function* tryOpenRouterChain(
 
   for (const model of modelChain) {
     const gen = streamOpenRouterCompatible(baseURL, apiKey, model, systemPrompt, messages, {
-      "HTTP-Referer": "https://youthos.vercel.app",
-      "X-Title": "YouthOS",
+      "HTTP-Referer": "https://inNOVA.vercel.app",
+      "X-Title": "inNOVA",
     });
 
     const first = await gen.next();
@@ -276,13 +276,13 @@ const FALLBACK_RESPONSES: Record<string, string[]> = {
   mentor: [
     "¡Qué interesante! Cuéntame más sobre lo que te apasiona y puedo ayudarte a encontrar oportunidades en Cartagena que se alineen con tus intereses. 💡",
     "En Cartagena hay muchas oportunidades para jóvenes como vos. ¿Has explorado las becas de Jovesolides o los espacios de liderazgo de Global Shapers?",
-    "YouthOS te conecta con convocatorias reales en Cartagena: Becas Cartagena 500 Años (Alcaldía), Fundación Puerto de Cartagena, Proyectarse de Fundación Santo Domingo, y más. ¿Qué área te interesa?",
+    "inNOVA te conecta con convocatorias reales en Cartagena: Becas Cartagena 500 Años (Alcaldía), Fundación Puerto de Cartagena, Proyectarse de Fundación Santo Domingo, y más. ¿Qué área te interesa?",
     "¡Excelente pregunta! En Cartagena hay programas como Mi Primera Chamba (Alcaldía), la Escuela Taller Etcar, la Escuela de Liderazgo S2Cities de Fundación Mi Sangre, y el programa Más Empleo Juvenil de Fundación Promigas.",
     "¿Sabías que la UTB ofrece becas como Vamos Pa'lante, Premio Liderazgo Caribe y Becas SUMA para mujeres ingenieras? Además del Fondo Educativo Cartagena 500 Años con 850 becas universitarias.",
     "Estoy acá para ayudarte a descubrir tu camino. Contame sobre tus habilidades y sueños, y juntos encontremos las mejores oportunidades cerca de tu barrio en Cartagena. 🚀",
   ],
   onboarding: [
-    "¡Hola! Soy tu guía en YouthOS. Para conocerte mejor, cuéntame: ¿qué es lo que más te apasiona hacer? Puede ser estudiar, crear, liderar, programar... lo que sea que te emocione.",
+    "¡Hola! Soy tu guía en inNOVA. Para conocerte mejor, cuéntame: ¿qué es lo que más te apasiona hacer? Puede ser estudiar, crear, liderar, programar... lo que sea que te emocione.",
     "¡Qué bien! ¿Y qué habilidades tenés o te gustaría desarrollar? Por ejemplo: tecnología, liderazgo, arte, comunicación, emprendimiento...",
     "Genial. Contame, ¿preferís trabajar en equipo liderando proyectos, crear cosas nuevas, analizar datos y resolver problemas, o comunicar ideas e inspirar a otros?",
     "Entendido. ¿Cuál es tu meta más grande a corto plazo? Algo que te gustaría lograr en los próximos meses.",
@@ -328,8 +328,10 @@ async function* streamFallback(
 
   for (let i = 0; i < response.length; i++) {
     yield response[i];
-    await new Promise((r) => setTimeout(r, 15));
+    await new Promise((r) => setTimeout(r, 12));
   }
+  // Ensure stream ends with newline to flush
+  yield "\n";
 }
 
 export function getProviderStatus(): {
@@ -383,7 +385,7 @@ export async function completeJSON<T>(
             Authorization: `Bearer ${key}`,
             "Content-Type": "application/json",
             ...(pk === "openrouter"
-              ? { "HTTP-Referer": "https://youthos.vercel.app", "X-Title": "YouthOS" }
+              ? { "HTTP-Referer": "https://inNOVA.vercel.app", "X-Title": "inNOVA" }
               : {}),
           },
           body: JSON.stringify({

@@ -118,7 +118,7 @@ export default function GraphPage() {
             <CardHeader className="pb-2">
               <CardTitle className="text-sm flex items-center gap-2">
                 <Heart className="h-4 w-4 text-rose-400" />
-                Tu perfil YouthOS
+                Tu perfil inNOVA
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-3">

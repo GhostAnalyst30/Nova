@@ -10,7 +10,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     setUser({
       id: "demo-user",
-      name: "Explorador YouthOS",
+      name: "Explorador inNOVA",
       level: 3,
       xp: 1250,
       streak_days: 7,

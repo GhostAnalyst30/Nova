@@ -115,7 +115,7 @@ export const CARTAGENA_OPPORTUNITIES: RealOpportunity[] = [
     city: "Cartagena",
     neighborhood: "Centro",
     deadline: "Convocatoria abierta 2026",
-    url: "https://www.ulibertadores.edu.co/inscripciones-abiertas-becas-cartagena/",
+    url: "https://www.ulibertadores.edu.co/admision/becas-y-beneficios/",
     tags: ["beca", "universidad", "pregrado", "50%"],
     requirements: [
       "Ser admitido en programa de pregrado en sede Cartagena",
@@ -177,7 +177,7 @@ export const CARTAGENA_OPPORTUNITIES: RealOpportunity[] = [
     city: "Cartagena",
     neighborhood: "Centro",
     deadline: "Convocatoria abierta (próximo cierre: 5 de junio 2026)",
-    url: "https://miprimerachamba.gov.co",
+    url: "https://www.eluniversal.com.co/cartagena/2026/05/14/mi-primera-chamba-2026-requisitos-y-vacantes-disponibles-en-cartagena/",
     tags: ["empleo", "prácticas", "estudiantes", "primer empleo", "Alcaldía"],
     requirements: [
       "18 a 28 años",
@@ -348,13 +348,14 @@ export const CARTAGENA_OPPORTUNITIES: RealOpportunity[] = [
     city: "Cartagena",
     neighborhood: "Manga",
     deadline: "Próxima edición 2026",
-    url: "https://geniusfest2026.com",
-    tags: ["hackathon", "IA", "innovación", "premios", "incubadora"],
+    url: "https://luma.com/cursor-2lpo",
+    tags: ["hackathon", "Cursor", "IA", "innovación", "premios", "incubadora"],
     requirements: [
       "Equipos de 2-5 personas",
       "Mentoría disponible para equipos preseleccionados",
+      "Inscripción previa gratuita en Luma",
     ],
-    benefits: "Premios, conexión con incubadoras, networking con startups",
+    benefits: "Premios, conexión con incubadoras, networking con startups · Evento en Palacio de la Proclamación, Cartagena",
   },
   {
     id: "preuniversitario-adomi",
@@ -486,6 +487,10 @@ export const MAP_ZONES = [
   { id: "manga", name: "Manga", label: "Innovación & Tech", x: 70, y: 35, nodes: ["UTB", "Startups", "Hackathons"], color: "#06b6d4" },
   { id: "centro", name: "Centro", label: "Liderazgo & Educación", x: 50, y: 20, nodes: ["Universidades", "Fundaciones", "Alcaldía"], color: "#22c55e" },
   { id: "bocagrande", name: "Bocagrande", label: "Empleabilidad", x: 80, y: 70, nodes: ["Empresas", "Hoteles", "Servicios"], color: "#f59e0b" },
+  { id: "castillogrande", name: "Castillo Grande", label: "Turismo & Hotelería", x: 85, y: 85, nodes: ["Hoteles", "Restaurantes", "Eventos"], color: "#f97316" },
+  { id: "sandiego", name: "San Diego", label: "Cultura & Patrimonio", x: 40, y: 10, nodes: ["Museos", "Bibliotecas", "Turismo cultural"], color: "#e11d48" },
+  { id: "bicentenario", name: "Bicentenario", label: "Formación & Empleo", x: 10, y: 25, nodes: ["Fundación Santo Domingo", "Proyectarse", "Capacitación"], color: "#0ea5e9" },
+  { id: "piepopa", name: "Pie de la Popa", label: "Comunidad & Residencia", x: 55, y: 50, nodes: ["Parroquias", "Centros cívicos", "Organización comunitaria"], color: "#84cc16" },
 ];
 
 export const SKILL_GRAPH_NODES = [

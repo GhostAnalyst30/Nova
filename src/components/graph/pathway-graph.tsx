@@ -8,7 +8,8 @@ import {
   MiniMap,
   useNodesState,
   useEdgesState,
-  MarkerType,
+  Handle,
+  Position,
   type Node,
   type Edge,
 } from "@xyflow/react";
@@ -17,16 +18,18 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Sparkles, Brain, Target, MapPin, GraduationCap, Briefcase, CalendarDays, Users, Heart } from "lucide-react";
 import { useAppStore } from "@/stores/use-app-store";
 import { CARTAGENA_OPPORTUNITIES, CARTAGENA_FOUNDATIONS, MAP_ZONES } from "@/data/seed-opportunities";
+import { edgeTypes } from "@/components/graph/neural-edge";
+import type { NeuralEdgeType } from "@/components/graph/neural-edge";
 
 const COLORS = {
-  person: { bg: "from-violet-600 to-fuchsia-500", border: "border-fuchsia-400/50", glow: "shadow-fuchsia-500/30" },
-  passion: { bg: "from-rose-600 to-pink-500", border: "border-rose-400/50", glow: "shadow-rose-500/30" },
-  skill: { bg: "from-cyan-600 to-blue-500", border: "border-cyan-400/50", glow: "shadow-cyan-500/30" },
-  beca: { bg: "from-emerald-600 to-teal-500", border: "border-emerald-400/50", glow: "shadow-emerald-500/30" },
-  empleo: { bg: "from-amber-600 to-orange-500", border: "border-amber-400/50", glow: "shadow-amber-500/30" },
-  evento: { bg: "from-purple-600 to-violet-500", border: "border-purple-400/50", glow: "shadow-purple-500/30" },
-  liderazgo: { bg: "from-sky-600 to-indigo-500", border: "border-sky-400/50", glow: "shadow-sky-500/30" },
-  barrio: { bg: "from-zinc-700 to-zinc-600", border: "border-zinc-500/50", glow: "shadow-zinc-500/20" },
+  person: { bg: "from-violet-600 to-fuchsia-500", border: "border-fuchsia-400/50", glow: "shadow-fuchsia-500/30", edge: "#a855f7" },
+  passion: { bg: "from-rose-600 to-pink-500", border: "border-rose-400/50", glow: "shadow-rose-500/30", edge: "#ec4899" },
+  skill: { bg: "from-cyan-600 to-blue-500", border: "border-cyan-400/50", glow: "shadow-cyan-500/30", edge: "#06b6d4" },
+  beca: { bg: "from-emerald-600 to-teal-500", border: "border-emerald-400/50", glow: "shadow-emerald-500/30", edge: "#10b981" },
+  empleo: { bg: "from-amber-600 to-orange-500", border: "border-amber-400/50", glow: "shadow-amber-500/30", edge: "#f59e0b" },
+  evento: { bg: "from-purple-600 to-violet-500", border: "border-purple-400/50", glow: "shadow-purple-500/30", edge: "#a855f7" },
+  liderazgo: { bg: "from-sky-600 to-indigo-500", border: "border-sky-400/50", glow: "shadow-sky-500/30", edge: "#38bdf8" },
+  barrio: { bg: "from-zinc-700 to-zinc-600", border: "border-zinc-500/50", glow: "shadow-zinc-500/20", edge: "#71717a" },
 };
 
 const ICONS: Record<string, React.ReactElement> = {
@@ -57,6 +60,11 @@ function PathwayNode({ data }: { data: ExtendedNodeData }) {
       transition={{ type: "spring", stiffness: 300, damping: 20 }}
       className={`rounded-xl border px-4 py-3 min-w-[120px] text-center text-sm font-medium shadow-lg bg-gradient-to-br ${colors.bg} ${colors.border} ${colors.glow} cursor-pointer`}
     >
+      <Handle
+        type="target"
+        position={Position.Left}
+        className="!w-2.5 !h-2.5 !bg-white/80 !border-violet-400"
+      />
       <div className="flex items-center justify-center gap-2">
         {data.icon}
         <span className="text-white">{data.label}</span>
@@ -70,6 +78,11 @@ function PathwayNode({ data }: { data: ExtendedNodeData }) {
           {data.description}
         </motion.p>
       )}
+      <Handle
+        type="source"
+        position={Position.Right}
+        className="!w-2.5 !h-2.5 !bg-white/80 !border-cyan-400"
+      />
     </motion.div>
   );
 }
@@ -95,10 +108,14 @@ const CLUSTERS = [
   { id: "skill", label: "Habilidades", icon: <Target className="h-4 w-4" />, color: "bg-cyan-500/20 text-cyan-400 border-cyan-500/30" },
 ];
 
+function getGlowForNodeType(nodeType: string): string {
+  return COLORS[nodeType as keyof typeof COLORS]?.edge || "#8b5cf6";
+}
+
 export function PathwayGraph({ className }: PathwayGraphProps) {
   const user = useAppStore((s) => s.user);
   const [activeCluster, setActiveCluster] = useState<string | null>(null);
-  const [animatedEdges, setAnimatedEdges] = useState<Set<string>>(new Set());
+  const [animatedEdgeIds, setAnimatedEdgeIds] = useState<Set<string>>(new Set());
 
   const { nodes: initialNodes, edges: initialEdges } = useMemo(() => {
     const nodes: Node[] = [];
@@ -153,9 +170,14 @@ export function PathwayGraph({ className }: PathwayGraphProps) {
         id: eid(),
         source: "person",
         target: nid,
+        type: "neural",
         animated: true,
-        style: { stroke: "#ec4899", strokeWidth: 2 },
-        markerEnd: { type: MarkerType.ArrowClosed, color: "#ec4899" },
+        data: {
+          glowColor: "#ec4899",
+          gradientFrom: "#a855f7",
+          gradientTo: "#ec4899",
+          pulseColor: "#f9a8d4",
+        },
       });
     });
 
@@ -182,9 +204,14 @@ export function PathwayGraph({ className }: PathwayGraphProps) {
         id: eid(),
         source: "person",
         target: nid,
+        type: "neural",
         animated: true,
-        style: { stroke: "#06b6d4", strokeWidth: 2 },
-        markerEnd: { type: MarkerType.ArrowClosed, color: "#06b6d4" },
+        data: {
+          glowColor: "#06b6d4",
+          gradientFrom: "#a855f7",
+          gradientTo: "#06b6d4",
+          pulseColor: "#67e8f9",
+        },
       });
     });
 
@@ -236,34 +263,58 @@ export function PathwayGraph({ className }: PathwayGraphProps) {
         : nodes.find((n) => (n.data as unknown as ExtendedNodeData).label === userPassions[i % userPassions.length])?.id;
 
       if (middleNodeId) {
+        const fromColor = getGlowForNodeType(
+          (nodes.find((n) => n.id === middleNodeId)?.data as unknown as ExtendedNodeData)?.nodeType || ""
+        );
+        const toColor = getGlowForNodeType(nt);
         edges.push({
           id: eid(),
           source: middleNodeId,
           target: nid,
+          type: "neural",
           animated: false,
-          style: { stroke: "#8b5cf6", strokeWidth: 1.5, opacity: 0.6 },
-          markerEnd: { type: MarkerType.ArrowClosed, color: "#8b5cf6" },
+          data: {
+            glowColor: "#8b5cf6",
+            gradientFrom: fromColor,
+            gradientTo: toColor,
+            pulseColor: "#c4b5fd",
+          },
         });
       }
 
       const directEdgeId = `direct_${nid}`;
+      const directColor = getGlowForNodeType(nt);
       edges.push({
         id: directEdgeId,
         source: "person",
         target: nid,
+        type: "neural",
         animated: false,
-        style: { stroke: "#6b7280", strokeWidth: 1, opacity: 0.3, strokeDasharray: "4 4" },
+        data: {
+          glowColor: "#6b7280",
+          gradientFrom: "#a855f7",
+          gradientTo: directColor,
+          pulseColor: "#a78bfa",
+          isActive: false,
+        },
       });
     });
 
+    const zoneCols = 2;
     MAP_ZONES.forEach((zone) => {
       const nid = id();
+      const zoneIdx = MAP_ZONES.indexOf(zone);
+      const col = zoneIdx % zoneCols;
+      const row = Math.floor(zoneIdx / zoneCols);
+      const zoneCount = MAP_ZONES.length;
+      const rowsForZones = Math.ceil(zoneCount / zoneCols);
+      const zoneGridStartY = centerY - ((rowsForZones - 1) * 110) / 2;
       nodes.push({
         id: nid,
         type: "pathway",
         position: {
-          x: centerX + 550,
-          y: centerY - 200 + MAP_ZONES.indexOf(zone) * 130,
+          x: centerX + 520 + col * 220,
+          y: zoneGridStartY + row * 110,
         },
         data: {
           label: `${zone.name} · ${zone.label}`,
@@ -281,23 +332,34 @@ export function PathwayGraph({ className }: PathwayGraphProps) {
               id: eid(),
               source: oppNode.id,
               target: nid,
+              type: "neural",
               animated: true,
-              style: { stroke: zone.color, strokeWidth: 1.5 },
-              markerEnd: { type: MarkerType.ArrowClosed, color: zone.color },
+              data: {
+                glowColor: zone.color,
+                gradientFrom: getGlowForNodeType(
+                  (oppNode.data as unknown as ExtendedNodeData)?.nodeType || ""
+                ),
+                gradientTo: zone.color,
+                pulseColor: "#ffffff",
+              },
             });
           }
         }
       });
     });
 
+    const foundersCols = 2;
     CARTAGENA_FOUNDATIONS.forEach((lead) => {
       const nid = id();
+      const fIdx = CARTAGENA_FOUNDATIONS.indexOf(lead);
+      const fCol = fIdx % foundersCols;
+      const fRow = Math.floor(fIdx / foundersCols);
       nodes.push({
         id: nid,
         type: "pathway",
         position: {
-          x: centerX + 550,
-          y: centerY + 50 + CARTAGENA_FOUNDATIONS.indexOf(lead) * 120,
+          x: centerX + 520 + fCol * 220,
+          y: centerY + 280 + fRow * 90,
         },
         data: {
           label: lead.name.length > 20 ? lead.name.slice(0, 18) + "…" : lead.name,
@@ -311,8 +373,14 @@ export function PathwayGraph({ className }: PathwayGraphProps) {
         id: eid(),
         source: "person",
         target: nid,
+        type: "neural",
         animated: false,
-        style: { stroke: "#38bdf8", strokeWidth: 1, opacity: 0.5, strokeDasharray: "3 3" },
+        data: {
+          glowColor: "#38bdf8",
+          gradientFrom: "#a855f7",
+          gradientTo: "#38bdf8",
+          pulseColor: "#7dd3fc",
+        },
       });
     });
 
@@ -325,7 +393,7 @@ export function PathwayGraph({ className }: PathwayGraphProps) {
   const triggerClusterAnimation = useCallback(
     (clusterId: string) => {
       setActiveCluster(clusterId);
-      const newAnimated = new Set(animatedEdges);
+      const newAnimated = new Set(animatedEdgeIds);
 
       edges.forEach((edge) => {
         const sourceNode = nodes.find((n) => n.id === edge.source);
@@ -337,31 +405,41 @@ export function PathwayGraph({ className }: PathwayGraphProps) {
         }
       });
 
-      setAnimatedEdges(newAnimated);
+      setAnimatedEdgeIds(newAnimated);
       setEdges((eds) =>
-        eds.map((e) => ({
-          ...e,
-          animated: newAnimated.has(e.id),
-          style: newAnimated.has(e.id)
-            ? { ...e.style, strokeWidth: 3, opacity: 1 }
-            : e.style,
-        }))
+        eds.map((e) => {
+          const shouldActivate = newAnimated.has(e.id);
+          const baseData = (e as NeuralEdgeType).data || {};
+          return {
+            ...e,
+            animated: shouldActivate || e.animated,
+            data: {
+              ...baseData,
+              isActive: shouldActivate || baseData.isActive,
+            },
+          };
+        })
       );
 
       setTimeout(() => {
         setEdges((eds) =>
-          eds.map((e) => ({
-            ...e,
-            animated: animatedEdges.has(e.id),
-            style: animatedEdges.has(e.id)
-              ? e.style
-              : { ...e.style, strokeWidth: e.style?.strokeWidth || 1.5, opacity: e.style?.opacity || 0.6 },
-          }))
+          eds.map((e) => {
+            const wasPreviouslyAnimated = animatedEdgeIds.has(e.id);
+            const baseData = (e as NeuralEdgeType).data || {};
+            return {
+              ...e,
+              animated: wasPreviouslyAnimated || e.animated,
+              data: {
+                ...baseData,
+                isActive: wasPreviouslyAnimated || baseData.isActive,
+              },
+            };
+          })
         );
         setActiveCluster(null);
-      }, 3000);
+      }, 4000);
     },
-    [edges, nodes, animatedEdges, setEdges]
+    [edges, nodes, animatedEdgeIds, setEdges]
   );
 
   useEffect(() => {
@@ -398,16 +476,20 @@ export function PathwayGraph({ className }: PathwayGraphProps) {
         </div>
       </div>
 
-      <div className="h-[600px] w-full rounded-2xl border border-white/10 overflow-hidden glass relative">
+      <div className="h-[800px] w-full rounded-2xl border border-white/10 overflow-hidden glass relative">
         <ReactFlow
           nodes={nodes}
           edges={edges}
           onNodesChange={onNodesChange}
           onEdgesChange={onEdgesChange}
           nodeTypes={nodeTypes}
+          edgeTypes={edgeTypes}
           fitView
           proOptions={{ hideAttribution: true }}
           className="bg-[#030712]"
+          defaultEdgeOptions={{
+            type: "neural",
+          }}
         >
           <Background color="#ffffff08" gap={24} />
           <Controls className="!bg-white/5 !border-white/10 !rounded-xl" />
@@ -439,8 +521,9 @@ export function PathwayGraph({ className }: PathwayGraphProps) {
               className="absolute top-4 left-1/2 -translate-x-1/2 rounded-full bg-violet-500/20 border border-violet-500/30 px-4 py-2 text-sm text-violet-300 backdrop-blur-sm"
             >
               <Sparkles className="h-4 w-4 inline mr-1.5" />
-              Mostrando conexiones de{" "}
+              Conexiones activas de{" "}
               {CLUSTERS.find((c) => c.id === activeCluster)?.label || activeCluster}
+              <span className="ml-1.5 text-violet-400/60">— pulsos neuronales</span>
             </motion.div>
           )}
         </AnimatePresence>
@@ -467,7 +550,7 @@ export function PathwayGraph({ className }: PathwayGraphProps) {
             <span className="h-2 w-2 rounded-full bg-purple-500" /> Eventos
           </span>
         </div>
-        <span>{nodes.length} nodos · {edges.length} conexiones</span>
+        <span>{nodes.length} nodos · {edges.length} sinapsis</span>
       </div>
     </div>
   );

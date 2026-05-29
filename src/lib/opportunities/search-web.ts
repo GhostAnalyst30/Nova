@@ -41,7 +41,7 @@ async function fetchPageText(url: string): Promise<string | null> {
       signal: controller.signal,
       headers: {
         "User-Agent":
-          "Mozilla/5.0 (compatible; YouthOS/1.0; +https://youthos.app) bot educativo juventudes",
+          "Mozilla/5.0 (compatible; inNOVA/1.0; +https://inNOVA.app) bot educativo juventudes",
         Accept: "text/html,application/xhtml+xml",
       },
       next: { revalidate: 3600 },
@@ -95,7 +95,7 @@ async function duckDuckGoSearch(query: string): Promise<RawSearchHit[]> {
       `https://html.duckduckgo.com/html/?q=${encodeURIComponent(query)}`,
       {
         headers: {
-          "User-Agent": "Mozilla/5.0 (compatible; YouthOS/1.0)",
+          "User-Agent": "Mozilla/5.0 (compatible; inNOVA/1.0)",
         },
         signal: AbortSignal.timeout(10000),
       }

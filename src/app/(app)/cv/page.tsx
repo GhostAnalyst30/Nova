@@ -4,7 +4,8 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
-import { FileText, Download, Sparkles } from "lucide-react";
+import { FileText, Download, Sparkles, ExternalLink } from "lucide-react";
+import { CARTAGENA_OPPORTUNITIES } from "@/data/seed-opportunities";
 
 export default function CVPage() {
   const [generating, setGenerating] = useState(false);
@@ -18,10 +19,17 @@ export default function CVPage() {
 
   return (
     <div className="p-6 lg:p-8 max-w-4xl mx-auto">
-      <h1 className="text-2xl font-bold text-white">Generador de CV con IA</h1>
-      <p className="text-zinc-400 mt-1">
-        Optimización ATS, plantillas premium y adaptación por vacante
-      </p>
+      <div className="flex items-center gap-3 mb-1">
+        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-violet-600 to-fuchsia-500">
+          <FileText className="h-5 w-5 text-white" />
+        </div>
+        <div>
+          <h1 className="text-2xl font-bold text-white">Generador de CV con IA</h1>
+          <p className="text-zinc-400 mt-1">
+            Optimización ATS, plantillas premium y adaptación por vacante
+          </p>
+        </div>
+      </div>
 
       <Card className="mt-8">
         <CardHeader>
@@ -54,6 +62,9 @@ export default function CVPage() {
           <Button onClick={handleGenerate} disabled={generating}>
             {generating ? "Generando..." : "Generar con IA"}
           </Button>
+          <p className="text-xs text-zinc-600">
+            Conecta <code className="text-violet-400">OPENAI_API_KEY</code> para generación real. Mientras tanto, revisa las oportunidades activas para armar tu CV.
+          </p>
         </CardContent>
       </Card>
 
@@ -75,8 +86,22 @@ export default function CVPage() {
             <hr className="my-4 border-white/10" />
             <p>
               El CV se generará con IA usando tu perfil de onboarding, habilidades del grafo
-              y experiencia. Conecta OPENAI_API_KEY para producción.
+              y experiencia. Por ahora puedes explorar las oportunidades disponibles en Cartagena
+              para armar tu experiencia.
             </p>
+            <div className="mt-4 space-y-2">
+              {CARTAGENA_OPPORTUNITIES.filter((o) => o.type === "empleo" || o.type === "formacion").slice(0, 3).map((o) => (
+                <a
+                  key={o.id}
+                  href={o.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-2 text-xs text-violet-400 hover:text-violet-300"
+                >
+                  <ExternalLink className="h-3 w-3" /> {o.title}
+                </a>
+              ))}
+            </div>
           </div>
         </CardContent>
       </Card>

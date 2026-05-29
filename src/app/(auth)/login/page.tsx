@@ -32,7 +32,7 @@ export default function LoginPage() {
             <Sparkles className="h-6 w-6 text-white" />
           </div>
           <CardTitle>Bienvenido de vuelta</CardTitle>
-          <CardDescription>Accede a tu ecosistema YouthOS</CardDescription>
+          <CardDescription>Accede a tu ecosistema inNOVA</CardDescription>
         </CardHeader>
         <CardContent>
           <form onSubmit={handleSubmit} className="space-y-4">

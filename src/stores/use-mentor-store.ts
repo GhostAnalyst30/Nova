@@ -22,7 +22,7 @@ export const useMentorStore = create<MentorState>((set) => ({
       id: "welcome",
       role: "assistant",
       content:
-        "¡Hola! Soy tu mentor IA en YouthOS. Estoy aquí para ayudarte a descubrir oportunidades, construir tu ruta profesional y conectar con el ecosistema juvenil de Cartagena. ¿En qué te gustaría trabajar hoy?",
+        "¡Hola! Soy tu mentor IA en inNOVA. Estoy aquí para ayudarte a descubrir oportunidades, construir tu ruta profesional y conectar con el ecosistema juvenil de Cartagena. ¿En qué te gustaría trabajar hoy?",
       timestamp: new Date(),
     },
   ],

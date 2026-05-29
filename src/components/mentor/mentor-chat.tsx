@@ -3,7 +3,7 @@
 import { useRef, useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Send, Bot, User, Loader2 } from "lucide-react";
-import { useMentorStore } from "@/stores/use-mentor-store";
+import { useMentorStore, type ChatMessage } from "@/stores/use-mentor-store";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
@@ -14,8 +14,12 @@ interface MentorChatProps {
 }
 
 export function MentorChat({ type = "mentor", className }: MentorChatProps) {
-  const { messages, isStreaming, addMessage, updateLastAssistant, setStreaming } =
-    useMentorStore();
+  const messages = useMentorStore((s) => s.messages);
+  const isStreaming = useMentorStore((s) => s.isStreaming);
+  const addMessage = useMentorStore((s) => s.addMessage);
+  const updateLastAssistant = useMentorStore((s) => s.updateLastAssistant);
+  const setStreaming = useMentorStore((s) => s.setStreaming);
+
   const [input, setInput] = useState("");
   const scrollRef = useRef<HTMLDivElement>(null);
 
@@ -32,27 +36,27 @@ export function MentorChat({ type = "mentor", className }: MentorChatProps) {
     addMessage({ role: "assistant", content: "" });
     setStreaming(true);
 
-    const apiMessages = [
-      ...messages.filter((m) => m.id !== "welcome" || m.role === "user"),
-      { role: "user" as const, content: text },
-    ].map((m) => ({ role: m.role, content: m.content }));
+    const store = useMentorStore.getState();
+    const history = store.messages.slice(0, -1);
+
+    const apiMessages = history
+      .filter((m) => m.id !== "welcome" || m.role === "user")
+      .map((m) => ({ role: m.role, content: m.content }));
+
+    apiMessages.push({ role: "user" as const, content: text });
 
     try {
       const res = await fetch("/api/ai/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          messages: apiMessages.slice(-12),
+          messages: apiMessages.slice(-20),
           type,
         }),
       });
 
       if (!res.ok) {
-        const err = await res.json().catch(() => ({}));
-        updateLastAssistant(
-          (err as { error?: string }).error ||
-            "No pude conectar con el mentor. Verifica tu conexión e intenta de nuevo."
-        );
+        updateLastAssistant("No pude conectar con el mentor. Intenta de nuevo.");
         setStreaming(false);
         return;
       }
@@ -65,9 +69,14 @@ export function MentorChat({ type = "mentor", className }: MentorChatProps) {
         while (true) {
           const { done, value } = await reader.read();
           if (done) break;
-          full += decoder.decode(value);
+          const chunk = decoder.decode(value, { stream: true });
+          full += chunk;
           updateLastAssistant(full);
         }
+      }
+
+      if (!full.trim()) {
+        updateLastAssistant("¡Hola! Soy el mentor de inNOVA. Cuéntame qué te gustaría explorar hoy en Cartagena.");
       }
     } catch {
       updateLastAssistant("No pude conectar con el mentor. Intenta de nuevo.");
@@ -84,15 +93,15 @@ export function MentorChat({ type = "mentor", className }: MentorChatProps) {
         </div>
         <div>
           <p className="font-medium text-white text-sm">
-            {type === "onboarding" ? "Onboarding IA" : "Mentor YouthOS"}
+            {type === "onboarding" ? "Onboarding IA" : "Mentor inNOVA"}
           </p>
-          <p className="text-xs text-zinc-500">Siempre disponible · Contexto persistente</p>
+          <p className="text-xs text-zinc-500">Siempre disponible</p>
         </div>
       </div>
 
       <div ref={scrollRef} className="flex-1 overflow-y-auto p-4 space-y-4 min-h-[300px] max-h-[500px]">
         <AnimatePresence initial={false}>
-          {messages.map((msg) => (
+          {messages.map((msg: ChatMessage) => (
             <motion.div
               key={msg.id}
               initial={{ opacity: 0, y: 8 }}
@@ -117,7 +126,7 @@ export function MentorChat({ type = "mentor", className }: MentorChatProps) {
                 className={cn(
                   "rounded-2xl px-4 py-2.5 text-sm max-w-[85%]",
                   msg.role === "assistant"
-                    ? "bg-white/5 text-zinc-200"
+                    ? "bg-white/5 text-zinc-200 whitespace-pre-wrap"
                     : "bg-violet-600/30 text-white"
                 )}
               >

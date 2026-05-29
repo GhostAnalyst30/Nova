@@ -1,4 +1,4 @@
-# YouthOS
+# inNOVA
 
 **Ecosistema inteligente para juventudes** — plataforma web futurista impulsada por IA enfocada en liderazgo, participación ciudadana, empleabilidad y crecimiento profesional.
 

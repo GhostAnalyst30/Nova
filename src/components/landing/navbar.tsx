@@ -27,7 +27,7 @@ export function Navbar() {
             <Sparkles className="h-5 w-5" />
           </div>
           <span>
-            Youth<span className="text-violet-400">OS</span>
+            in<span className="text-violet-400">NOVA</span>
           </span>
         </Link>
 

@@ -54,6 +54,6 @@ export const useAppStore = create<AppState>()(
           return { user: { ...state.user, xp: newXp, level } };
         }),
     }),
-    { name: "youthos-app" }
+    { name: "inNOVA-app" }
   )
 );
