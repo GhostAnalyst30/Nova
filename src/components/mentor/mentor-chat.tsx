@@ -6,6 +6,7 @@ import { Send, Bot, User, Loader2 } from "lucide-react";
 import { useMentorStore, type ChatMessage } from "@/stores/use-mentor-store";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { MarkdownText } from "@/components/ui/markdown-text";
 import { cn } from "@/lib/utils";
 
 interface MentorChatProps {
@@ -124,15 +125,21 @@ export function MentorChat({ type = "mentor", className }: MentorChatProps) {
               </div>
               <div
                 className={cn(
-                  "rounded-2xl px-4 py-2.5 text-sm max-w-[85%]",
+                  "rounded-2xl px-4 py-2.5 text-sm max-w-[85%] leading-relaxed",
                   msg.role === "assistant"
-                    ? "bg-white/5 text-zinc-200 whitespace-pre-wrap"
+                    ? "bg-white/5 text-zinc-200"
                     : "bg-violet-600/30 text-white"
                 )}
               >
-                {msg.content || (isStreaming && msg.role === "assistant" ? (
-                  <Loader2 className="h-4 w-4 animate-spin" />
-                ) : null)}
+                {msg.role === "assistant" ? (
+                  msg.content ? (
+                    <MarkdownText content={msg.content} />
+                  ) : isStreaming ? (
+                    <Loader2 className="h-4 w-4 animate-spin" />
+                  ) : null
+                ) : (
+                  msg.content
+                )}
               </div>
             </motion.div>
           ))}
