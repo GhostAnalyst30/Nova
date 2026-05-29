@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowRight, Brain, MapPin, Network } from "lucide-react";
+import { ArrowRight, Brain, MapPin, Bot, FileText } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { HeroGraph } from "./hero-graph";
 
@@ -31,11 +31,10 @@ export function HeroSection() {
             transition={{ duration: 0.6, delay: 0.1 }}
             className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.1]"
           >
-            Tu sistema operativo de{" "}
             <span className="bg-gradient-to-r from-violet-400 via-fuchsia-400 to-cyan-400 bg-clip-text text-transparent neon-text">
-              crecimiento
+              Descubrí, conectate, postulate
             </span>{" "}
-            juvenil
+            — todo en un solo lugar
           </motion.h1>
 
           <motion.p
@@ -44,9 +43,9 @@ export function HeroSection() {
             transition={{ duration: 0.6, delay: 0.2 }}
             className="mt-6 text-lg text-zinc-400 max-w-xl leading-relaxed"
           >
-            Centraliza oportunidades, convocatorias y mesas de participación. Conecta con
-            liderazgo, empleabilidad e innovación en Cartagena — con un mentor IA que te
-            conoce.
+            Explorá el mapa de Cartagena, encontrá becas y empleos cerca de tu barrio,
+            chateá con un mentor IA que te responde al instante y armá tu CV o presentación
+            para postularte — todo gratis y sin registro.
           </motion.p>
 
           <motion.div
@@ -57,7 +56,7 @@ export function HeroSection() {
           >
             <Button size="lg" asChild>
               <Link href="/register">
-                Explorar el ecosistema
+                Empezar ahora
                 <ArrowRight className="h-4 w-4" />
               </Link>
             </Button>
@@ -73,12 +72,16 @@ export function HeroSection() {
             className="mt-10 flex flex-wrap gap-6 text-sm text-zinc-500"
           >
             <span className="flex items-center gap-2">
-              <Network className="h-4 w-4 text-violet-400" />
-              Grafos de habilidades
+              <MapPin className="h-4 w-4 text-cyan-400" />
+              1. Explorá el mapa
             </span>
             <span className="flex items-center gap-2">
-              <MapPin className="h-4 w-4 text-cyan-400" />
-              Mapa vivo — Cartagena
+              <Bot className="h-4 w-4 text-violet-400" />
+              2. Chateá con el mentor
+            </span>
+            <span className="flex items-center gap-2">
+              <FileText className="h-4 w-4 text-emerald-400" />
+              3. Creá tu CV
             </span>
           </motion.div>
         </div>

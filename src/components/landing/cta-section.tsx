@@ -16,13 +16,13 @@ export function CTASection() {
         <div className="absolute inset-0 bg-grid opacity-30" />
         <div className="relative z-10">
           <h2 className="text-3xl font-bold text-white">
-            ¿Listo para incidir en tu territorio?
+            Sin rumbo y sin plan? inNOVA lo hace real
           </h2>
           <p className="mt-4 text-zinc-400 max-w-xl mx-auto">
-            Únete al ecosistema que centraliza oportunidades juveniles y te acompaña con IA.
+            Explorá el mapa, chateá con el mentor IA, armá tu CV — todo gratis, sin registro.
           </p>
           <Button size="lg" className="mt-8" asChild>
-            <Link href="/register">Crear mi perfil gratis</Link>
+            <Link href="/map">Explorar el mapa</Link>
           </Button>
         </div>
       </motion.div>

@@ -15,52 +15,52 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 
 const features = [
   {
-    icon: Bot,
-    title: "Mentor IA",
-    description: "Coworker inteligente que recuerda tu contexto y genera rutas profesionales.",
-    color: "text-violet-400",
-  },
-  {
-    icon: GitBranch,
-    title: "Grafos de crecimiento",
-    description: "Explora caminos entre habilidades, carreras, startups y oportunidades.",
-    color: "text-cyan-400",
-  },
-  {
     icon: Map,
-    title: "Mapa del talento",
-    description: "Google Maps del ecosistema juvenil — Cartagena como grafo vivo.",
+    title: "1. Explorá el mapa",
+    description: "8 zonas de Cartagena con marcadores reales. Encontrá becas, empleos y eventos cerca de tu barrio.",
     color: "text-emerald-400",
   },
   {
-    icon: Briefcase,
-    title: "Empleabilidad IA",
-    description: "Match con vacantes, habilidades faltantes y roadmaps personalizados.",
-    color: "text-amber-400",
-  },
-  {
-    icon: Trophy,
-    title: "Gamificación",
-    description: "XP, badges, streaks y logros por participar y crecer.",
-    color: "text-fuchsia-400",
-  },
-  {
-    icon: Users,
-    title: "Red social inteligente",
-    description: "Conecta con equipos, mentores y socios compatibles.",
-    color: "text-rose-400",
+    icon: Bot,
+    title: "2. Chateá con el mentor",
+    description: "Preguntale lo que quieras al mentor IA. Te responde al instante con links directos a cada oportunidad.",
+    color: "text-violet-400",
   },
   {
     icon: FileText,
-    title: "CV con IA",
-    description: "Genera, optimiza ATS y adapta tu CV a cada vacante.",
+    title: "3. Armá tu CV",
+    description: "Generá un CV listo para postularte con oportunidades reales de Cartagena. Descargalo en un clic.",
     color: "text-blue-400",
   },
   {
     icon: Presentation,
-    title: "Presentaciones",
-    description: "Storytelling y diapositivas generadas por IA.",
+    title: "4. Creá presentaciones",
+    description: "Diapositivas con contenido real del ecosistema. Ideal para pitchs, ferias y entrevistas.",
     color: "text-orange-400",
+  },
+  {
+    icon: GitBranch,
+    title: "Grafo neuronal",
+    description: "Visualizá las conexiones entre zonas, universidades, fundaciones y programas en un grafo vivo.",
+    color: "text-cyan-400",
+  },
+  {
+    icon: Briefcase,
+    title: "Oportunidades reales",
+    description: "22 oportunidades activas con URLs verificadas, requisitos, fechas y beneficios detallados.",
+    color: "text-amber-400",
+  },
+  {
+    icon: Users,
+    title: "Sin registro",
+    description: "No necesitás crear cuenta ni dar datos personales. Todo funciona desde el navegador.",
+    color: "text-rose-400",
+  },
+  {
+    icon: Trophy,
+    title: "Hecho para Cartagena",
+    description: "Diseñado con y para jóvenes cartageneros. Datos reales de la ciudad.",
+    color: "text-fuchsia-400",
   },
 ];
 
