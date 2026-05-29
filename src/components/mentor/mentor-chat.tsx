@@ -1,0 +1,147 @@
+"use client";
+
+import { useRef, useEffect, useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { Send, Bot, User, Loader2 } from "lucide-react";
+import { useMentorStore } from "@/stores/use-mentor-store";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { cn } from "@/lib/utils";
+
+interface MentorChatProps {
+  type?: "mentor" | "onboarding";
+  className?: string;
+}
+
+export function MentorChat({ type = "mentor", className }: MentorChatProps) {
+  const { messages, isStreaming, addMessage, updateLastAssistant, setStreaming } =
+    useMentorStore();
+  const [input, setInput] = useState("");
+  const scrollRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: "smooth" });
+  }, [messages]);
+
+  const sendMessage = async () => {
+    const text = input.trim();
+    if (!text || isStreaming) return;
+
+    setInput("");
+    addMessage({ role: "user", content: text });
+    addMessage({ role: "assistant", content: "" });
+    setStreaming(true);
+
+    const apiMessages = [
+      ...messages.filter((m) => m.id !== "welcome" || m.role === "user"),
+      { role: "user" as const, content: text },
+    ].map((m) => ({ role: m.role, content: m.content }));
+
+    try {
+      const res = await fetch("/api/ai/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          messages: apiMessages.slice(-12),
+          type,
+        }),
+      });
+
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({}));
+        updateLastAssistant(
+          (err as { error?: string }).error ||
+            "No pude conectar con el mentor. Verifica tu conexión e intenta de nuevo."
+        );
+        setStreaming(false);
+        return;
+      }
+
+      const reader = res.body?.getReader();
+      const decoder = new TextDecoder();
+      let full = "";
+
+      if (reader) {
+        while (true) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          full += decoder.decode(value);
+          updateLastAssistant(full);
+        }
+      }
+    } catch {
+      updateLastAssistant("No pude conectar con el mentor. Intenta de nuevo.");
+    } finally {
+      setStreaming(false);
+    }
+  };
+
+  return (
+    <div className={cn("flex flex-col h-full glass rounded-2xl overflow-hidden", className)}>
+      <div className="flex items-center gap-3 border-b border-white/10 px-4 py-3">
+        <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-violet-600 to-cyan-500">
+          <Bot className="h-5 w-5 text-white" />
+        </div>
+        <div>
+          <p className="font-medium text-white text-sm">
+            {type === "onboarding" ? "Onboarding IA" : "Mentor YouthOS"}
+          </p>
+          <p className="text-xs text-zinc-500">Siempre disponible · Contexto persistente</p>
+        </div>
+      </div>
+
+      <div ref={scrollRef} className="flex-1 overflow-y-auto p-4 space-y-4 min-h-[300px] max-h-[500px]">
+        <AnimatePresence initial={false}>
+          {messages.map((msg) => (
+            <motion.div
+              key={msg.id}
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              className={cn("flex gap-3", msg.role === "user" && "flex-row-reverse")}
+            >
+              <div
+                className={cn(
+                  "flex h-8 w-8 shrink-0 items-center justify-center rounded-lg",
+                  msg.role === "assistant"
+                    ? "bg-violet-500/20 text-violet-400"
+                    : "bg-cyan-500/20 text-cyan-400"
+                )}
+              >
+                {msg.role === "assistant" ? (
+                  <Bot className="h-4 w-4" />
+                ) : (
+                  <User className="h-4 w-4" />
+                )}
+              </div>
+              <div
+                className={cn(
+                  "rounded-2xl px-4 py-2.5 text-sm max-w-[85%]",
+                  msg.role === "assistant"
+                    ? "bg-white/5 text-zinc-200"
+                    : "bg-violet-600/30 text-white"
+                )}
+              >
+                {msg.content || (isStreaming && msg.role === "assistant" ? (
+                  <Loader2 className="h-4 w-4 animate-spin" />
+                ) : null)}
+              </div>
+            </motion.div>
+          ))}
+        </AnimatePresence>
+      </div>
+
+      <div className="border-t border-white/10 p-4 flex gap-2">
+        <Input
+          value={input}
+          onChange={(e) => setInput(e.target.value)}
+          onKeyDown={(e) => e.key === "Enter" && !e.shiftKey && sendMessage()}
+          placeholder="Escribe tu mensaje..."
+          disabled={isStreaming}
+        />
+        <Button size="icon" onClick={sendMessage} disabled={isStreaming || !input.trim()}>
+          <Send className="h-4 w-4" />
+        </Button>
+      </div>
+    </div>
+  );
+}

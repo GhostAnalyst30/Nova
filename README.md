@@ -1,36 +1,72 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# YouthOS
 
-## Getting Started
+**Ecosistema inteligente para juventudes** — plataforma web futurista impulsada por IA enfocada en liderazgo, participación ciudadana, empleabilidad y crecimiento profesional.
 
-First, run the development server:
+> ¿Cómo organizar y comunicar oportunidades, convocatorias y mesas de participación juvenil para que más jóvenes se vinculen e incidan en sus territorios?
+
+## Stack
+
+| Capa | Tecnología |
+|------|------------|
+| Frontend | Next.js 16, TypeScript, Tailwind CSS 4, Framer Motion, React Flow, Zustand, Shadcn-style UI |
+| Backend | Supabase (PostgreSQL, Auth, RLS, Edge Functions) |
+| IA | OpenAI API (chat streaming, embeddings, matching) |
+| Deploy | Vercel + Supabase |
+
+## Inicio rápido
 
 ```bash
+cd youth-os
+npm install
+cp .env.example .env.local
+# Edita .env.local con tus claves Supabase y OpenAI
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abre [http://localhost:3000](http://localhost:3000)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Demo sin backend
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- Landing: `/`
+- Registro → Onboarding IA: `/register` → `/onboarding`
+- Dashboard y módulos: `/dashboard` (botón "Explorar demo" en login)
 
-## Learn More
+## Módulos
 
-To learn more about Next.js, take a look at the following resources:
+| Ruta | Descripción |
+|------|-------------|
+| `/` | Landing con partículas, grafo hero, testimonios |
+| `/onboarding` | Onboarding conversacional con IA |
+| `/dashboard` | Centro de comando — progreso, oportunidades, XP |
+| `/mentor` | Mentor / coworker IA con streaming |
+| `/opportunities` | Centro de oportunidades con match % |
+| `/map` | Mapa vivo Cartagena + organizaciones |
+| `/graph` | Grafo interactivo de habilidades (React Flow) |
+| `/jobs` | Empleabilidad con match y skills gap |
+| `/roadmaps` | Rutas profesionales inteligentes |
+| `/cv` | Generador de CV con IA |
+| `/presentations` | Presentaciones con IA |
+| `/social` | Red social con recomendaciones |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Base de datos
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Migración inicial en `supabase/migrations/001_initial_schema.sql`:
 
-## Deploy on Vercel
+- Perfiles, habilidades, intereses, oportunidades, empleos
+- Espacios de liderazgo, eventos, roadmaps, CVs, presentaciones
+- Conversaciones IA, matches, gamificación, conexiones sociales
+- RLS y trigger de perfil automático
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```bash
+# Con Supabase CLI
+supabase db push
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Documentación
+
+- [Arquitectura](./docs/ARCHITECTURE.md)
+- [Roadmap de desarrollo](./docs/ROADMAP.md)
+
+## Genius Fest 2026
+
+Proyecto hackathon — Cartagena, Colombia. Enfoque territorial con datos seed de Global Shapers, Jovesolides, DeltaX y zonas Getsemaní, Manga, Centro, Bocagrande.
