@@ -292,29 +292,65 @@ const FALLBACK_RESPONSES: Record<string, string[]> = {
 };
 
 export function pickFallbackResponse(type: string, userMessage: string): string {
-  const responses = FALLBACK_RESPONSES[type] || FALLBACK_RESPONSES.mentor;
-  const index = userMessage.length % responses.length;
-
-  let response = responses[index];
-
-  if (userMessage.toLowerCase().includes("beca") || userMessage.toLowerCase().includes("becas")) {
-    response =
-      "🎓 Hay becas reales en Cartagena: Becas Cartagena 500 Años (Alcaldía, 850 cupos, 100% matrícula), Becas Vive Bien (Fundación Puerto de Cartagena), y Becas Los Libertadores (hasta 50%). También la UTB tiene Vamos Pa'lante, Premio Liderazgo Caribe y Becas SUMA para mujeres. ¿Te interesa alguna?";
-  } else if (userMessage.toLowerCase().includes("trabajo") || userMessage.toLowerCase().includes("empleo")) {
-    response =
-      "💼 En Cartagena hay programas activos: Mi Primera Chamba (Alcaldía, 250 plazas, 18-28 años, miprimerachamba.gov.co), Más Empleo Juvenil (Fundación Promigas), y Proyectarse (Fundación Santo Domingo, 3000+ empleos gestionados). ¿Buscas prácticas, primer empleo o formación?";
-  } else if (userMessage.toLowerCase().includes("evento") || userMessage.toLowerCase().includes("hackathon")) {
-    response =
-      "🚀 ¡Eventos en Cartagena! El Hackathon Genius Fest 2026 en Manga, la Escuela de Liderazgo S2Cities (Fundación Mi Sangre), y Voces de la Cartageneidad (Escuela de Gobierno). ¿Te gustaría participar en alguno?";
-  } else if (userMessage.toLowerCase().includes("liderazgo") || userMessage.toLowerCase().includes("participación")) {
-    response =
-      "🗳️ Espacios de liderazgo en Cartagena: Escuela de Liderazgo S2Cities (Fundación Mi Sangre, 40 jóvenes, 18-28 años), Global Shapers Cartagena, Juventud Líder (Fundación Puerto de Cartagena), y la Mesa de Participación Juvenil Distrital. ¿Querés sumarte?";
-  } else if (userMessage.toLowerCase().includes("universidad") || userMessage.toLowerCase().includes("estudio")) {
-    response =
-      "📚 Universidades aliadas en Cartagena: UTB, Universidad de Cartagena, Uniminuto, Unicolombo, Tecnológico Comfenalco, Unitecnar, UNAD, San Buenaventura, Rafael Núñez, Los Libertadores, y más. Muchas tienen becas y descuentos. ¿Cuál te interesa?";
+  if (type === "onboarding") {
+    const responses = FALLBACK_RESPONSES.onboarding;
+    const index = userMessage.length % responses.length;
+    return responses[index];
   }
 
-  return response;
+  const msg = userMessage.toLowerCase().trim();
+
+  // Saludos
+  if (/^(hola|buenas|buen[asoa]|hey|oye|saludos|qué tal|que tal|buenos días|buenas tardes)/.test(msg)) {
+    return "¡Hola! Soy el mentor de inNOVA. Estoy acá para ayudarte a encontrar oportunidades en Cartagena. Contame: ¿buscás becas, empleo, eventos o espacios de liderazgo?";
+  }
+
+  // Gracias
+  if (/^gracias|muchas gracias|te agradezco/.test(msg)) {
+    return "¡De nada! Recordá que en inNOVA podés explorar las oportunidades activas en el mapa de Cartagena, ver las conexiones en el grafo neuronal o chatear conmigo cuando quieras. ¿Hay algo más en lo que pueda ayudarte?";
+  }
+
+  // Quién eres / qué haces
+  if (/qui[eé]n eres|qu[eé] eres|qu[eé] haces|para qu[eé] sirves|funcionas|puedes hacer/.test(msg)) {
+    return "Soy el mentor IA de inNOVA, un ecosistema que conecta jóvenes de Cartagena con oportunidades reales. Puedo ayudarte a:\n• Encontrar becas universitarias (Becas 500 Años, UTB, ICETEX)\n• Descubrir empleos y prácticas (Mi Primera Chamba, Proyectarse)\n• Conectar con espacios de liderazgo (Global Shapers, Mi Sangre)\n• Explorar eventos y hackathons en la ciudad\n\n¿Por dónde querés empezar?";
+  }
+
+  // Ayuda
+  if (/ayud[aae]|necesito|puedes|quisiera|quiero|busc[oa]|me gustarí[ia]/.test(msg) && msg.length < 80) {
+    return "¡Claro! Contame más específicamente qué estás buscando y te oriento:\n\n🎓 **Becas** — Becas Cartagena 500 Años, UTB, ICETEX, Los Libertadores\n💼 **Empleo** — Mi Primera Chamba (Alcaldía), Proyectarse (FSD), Más Empleo Juvenil (Promigas)\n🚀 **Eventos** — Cursor Hackathon, Escuela Taller Etcar\n🗳️ **Liderazgo** — Escuela S2Cities (Mi Sangre), Global Shapers, Juventud Líder\n\n¿De cuál querés saber más?";
+  }
+
+  // Información personal del usuario
+  if (/soy\s+(\w+)/.test(msg)) {
+    const nombre = msg.match(/soy\s+(\w+)/)?.[1] || "";
+    return `¡Mucho gusto, ${nombre}! Soy el mentor de inNOVA. Decime, ¿qué es lo que más te gustaría explorar hoy en Cartagena? Tengo info sobre becas, empleos, liderazgo y eventos para jóvenes.`;
+  }
+
+  // Keywords temáticos
+  if (/\b(beca|becas|becario|matrícula|financiamiento|icfes|saber 11|pregrado|universitario)\b/.test(msg)) {
+    return "🎓 **Becas activas en Cartagena:**\n\n• **Becas Cartagena 500 Años** (Alcaldía) — 850 cupos, 100% matrícula, estratos 1-3. Convocatoria permanente.\n• **Becas Vive Bien** (Fundación Puerto de Cartagena) — 80 jóvenes, 95% matrícula + acompañamiento.\n• **Premio Liderazgo Caribe** (UTB) — Hasta 98% de matrícula.\n• **Becas Los Libertadores** — Hasta 50% de matrícula en sede Cartagena.\n• **Fondo Bicentenario** (ICETEX) — Crédito 100% condonable.\n• **Becas SUMA** (UTB) — Mujeres en ingeniería y ciencias.\n\n¿Querés saber los requisitos de alguna en particular?";
+  }
+
+  if (/\b(trabajo|empleo|práctic|chamba|trabajar|vacante|empleador|cv|hoja de vida|curri|pasant|sueldo|salario)\b/.test(msg)) {
+    return "💼 **Oportunidades de empleo y formación en Cartagena:**\n\n• **Mi Primera Chamba** (Alcaldía) — 250 plazas, 18-28 años, auxilio económico + ARL + transporte + alimentación.\n• **Proyectarse** (Fundación Santo Domingo) — 3000+ empleos gestionados, formación gratuita.\n• **Más Empleo Juvenil** (Fundación Promigas) — Formación técnica + conexión laboral.\n• **Escuela Taller Etcar** — Formación técnica gratuita en oficios (albañilería, carpintería, cocina).\n• **Preuniversitario ADOMI** — Curso PreICFES gratuito con materiales incluidos.\n\n¿Buscás prácticas profesionales, primer empleo o formación técnica?";
+  }
+
+  if (/\b(evento|hackathon|taller|foro|encuentro|conferencia|seminario|coworking|bootcamp|genius|cursor)\b/.test(msg)) {
+    return "🚀 **Eventos activos en Cartagena:**\n\n• **Cursor Hackathon** (Genius Fest) — Palacio de la Proclamación, 3 horas de construcción intensiva.\n• **Escuela de Liderazgo S2Cities** (Fundación Mi Sangre) — Bootcamp + 14 sesiones, cofinanciación hasta $1.500.000.\n• **Voces de la Cartageneidad** — Concurso de poesía, cuento y discurso para estudiantes.\n• **Coworking El Cogito** (Getsemaní) — Espacio de trabajo colaborativo.\n\n¿Te gustaría participar en algún evento?";
+  }
+
+  if (/\b(liderazgo|líder|lider|lidera|liderar|participación|ciudadana|voluntariado|comunitari|organización social|impacto)\b/.test(msg)) {
+    return "🗳️ **Espacios de liderazgo en Cartagena:**\n\n• **Escuela de Liderazgo S2Cities** (Fundación Mi Sangre) — 40 jóvenes, 18-28 años, formación + cofinanciación.\n• **Global Shapers Cartagena** — Hub del Foro Económico Mundial, red global de líderes.\n• **Juventud Líder** (Fundación Puerto de Cartagena) — Formación en ODS y liderazgo comunitario.\n• **Mesa de Participación Juvenil Distrital** — Espacio de incidencia política.\n\n¿Querés sumarte a alguna de estas iniciativas?";
+  }
+
+  if (/\b(universidad|universitario|estudio|carrera|facultad|programa académico|técnico|tecnólogo|profesional)\b/.test(msg)) {
+    return "📚 **Universidades aliadas en Cartagena (17 IES):**\n\n• **UTB** (Manga) — Becas, liderazgo, ingenierías\n• **Universidad de Cartagena** (Centro) — 45 programas\n• **Uniminuto** (Centro) — 22 programas\n• **UNAD** (Centro) — 25 programas a distancia\n• **Tecnológico Comfenalco** (Centro) — Formación técnica y tecnológica\n• **San Buenaventura** (Manga) — 20 programas\n• **Los Libertadores** (Centro) — Becas Cartagena hasta 50%\n\nMuchas tienen convenios con ICETEX y becas propias. ¿Cuál te interesa?";
+  }
+
+  // Default: generar respuesta que haga eco del mensaje del usuario
+  const palabras = userMessage.split(/\s+/).filter((w) => w.length > 4);
+  const tema = palabras.length > 0 ? palabras.slice(0, 2).join(" y ") : "oportunidades";
+  return `Entiendo que te interesa **${tema}**. En Cartagena hay un ecosistema juvenil muy activo. Te recomiendo:\n\n• Explorar las **becas** disponibles (Becas 500 Años, UTB, ICETEX)\n• Revisar los **empleos** activos (Mi Primera Chamba, Proyectarse)\n• Conectar con espacios de **liderazgo** (Global Shapers, Mi Sangre)\n• Participar en **eventos** como el Cursor Hackathon\n\n¿Sobre cuál de estos querés más detalles?`;
 }
 
 async function* streamFallback(
