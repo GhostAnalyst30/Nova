@@ -6,12 +6,12 @@ import { PathwayGraph } from "@/components/graph/pathway-graph";
 import { useAppStore } from "@/stores/use-app-store";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { SEED_OPPORTUNITIES } from "@/data/seed-opportunities";
+import { CARTAGENA_OPPORTUNITIES } from "@/data/seed-opportunities";
 
 export default function GraphPage() {
   const user = useAppStore((s) => s.user);
 
-  const opportunities = SEED_OPPORTUNITIES;
+  const opportunities = CARTAGENA_OPPORTUNITIES;
   const becas = opportunities.filter((o) => o.type === "beca");
   const eventos = opportunities.filter((o) => ["hackathon", "coworking", "bootcamp"].includes(o.type));
 

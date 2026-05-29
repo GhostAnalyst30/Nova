@@ -12,6 +12,61 @@
   --neon-cyan: rgba(6, 182, 212, 0.4);
 }
 
+@keyframes glitch {
+  0% { transform: translate(0); }
+  20% { transform: translate(-2px, 2px); }
+  40% { transform: translate(2px, -1px); }
+  60% { transform: translate(-1px, 1px); }
+  80% { transform: translate(1px, -2px); }
+  100% { transform: translate(0); }
+}
+
+@keyframes scanline {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 20px var(--neon-violet), 0 0 40px var(--neon-cyan); }
+  50% { box-shadow: 0 0 30px var(--neon-violet), 0 0 60px var(--neon-cyan); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes border-dance {
+  0% { background-position: 0 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes data-stream {
+  0% { opacity: 0; transform: translateX(-20px); }
+  50% { opacity: 1; }
+  100% { opacity: 0; transform: translateX(20px); }
+}
+
+@keyframes hologram-flicker {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.85; }
+  92% { opacity: 0.95; }
+  96% { opacity: 0.8; }
+}
+
+.animate-glitch { animation: glitch 0.3s ease-in-out; }
+.animate-scanline { animation: scanline 4s linear infinite; }
+.animate-pulse-glow { animation: pulse-glow 3s ease-in-out infinite; }
+.animate-float { animation: float 6s ease-in-out infinite; }
+.animate-hologram { animation: hologram-flicker 4s ease-in-out infinite; }
+.animate-data-stream { animation: data-stream 2s ease-in-out infinite; }
+
+.futuristic-border {
+  background: linear-gradient(90deg, var(--neon-violet), var(--neon-cyan), var(--neon-violet));
+  background-size: 200% 100%;
+  animation: border-dance 3s linear infinite;
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);

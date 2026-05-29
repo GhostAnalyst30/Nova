@@ -16,7 +16,7 @@ import "@xyflow/react/dist/style.css";
 import { motion, AnimatePresence } from "framer-motion";
 import { Sparkles, Brain, Target, MapPin, GraduationCap, Briefcase, CalendarDays, Users, Heart } from "lucide-react";
 import { useAppStore } from "@/stores/use-app-store";
-import { SEED_OPPORTUNITIES, SEED_LEADERSHIP, MAP_ZONES } from "@/data/seed-opportunities";
+import { CARTAGENA_OPPORTUNITIES, CARTAGENA_FOUNDATIONS, MAP_ZONES } from "@/data/seed-opportunities";
 
 const COLORS = {
   person: { bg: "from-violet-600 to-fuchsia-500", border: "border-fuchsia-400/50", glow: "shadow-fuchsia-500/30" },
@@ -197,7 +197,7 @@ export function PathwayGraph({ className }: PathwayGraphProps) {
       { x: centerX + 250, y: centerY + 300 },
     ];
 
-    SEED_OPPORTUNITIES.forEach((opp, i) => {
+    CARTAGENA_OPPORTUNITIES.forEach((opp, i) => {
       const nid = id();
       const nodeTypeMap: Record<string, string> = {
         liderazgo: "liderazgo",
@@ -273,7 +273,7 @@ export function PathwayGraph({ className }: PathwayGraphProps) {
         },
       });
 
-      SEED_OPPORTUNITIES.forEach((opp) => {
+      CARTAGENA_OPPORTUNITIES.forEach((opp) => {
         if (opp.neighborhood === zone.name) {
           const oppNode = nodes.find((n) => (n.data as unknown as ExtendedNodeData).label.includes(opp.title.slice(0, 20)));
           if (oppNode) {
@@ -290,20 +290,20 @@ export function PathwayGraph({ className }: PathwayGraphProps) {
       });
     });
 
-    SEED_LEADERSHIP.forEach((lead) => {
+    CARTAGENA_FOUNDATIONS.forEach((lead) => {
       const nid = id();
       nodes.push({
         id: nid,
         type: "pathway",
         position: {
           x: centerX + 550,
-          y: centerY + 50 + SEED_LEADERSHIP.indexOf(lead) * 120,
+          y: centerY + 50 + CARTAGENA_FOUNDATIONS.indexOf(lead) * 120,
         },
         data: {
           label: lead.name.length > 20 ? lead.name.slice(0, 18) + "…" : lead.name,
           nodeType: "liderazgo",
           icon: ICONS.liderazgo,
-          description: lead.focus_areas.join(", "),
+          description: lead.focus,
         },
       });
 
